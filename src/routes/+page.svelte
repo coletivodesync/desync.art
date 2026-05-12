@@ -1,8 +1,11 @@
 <script lang="ts">
   import Hero from "$lib/components/sections/Hero.svelte";
+  import { base } from "$app/paths";
   import { onMount } from "svelte";
   import { gsap } from "gsap";
   import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  const flyerHref = `${base}/flyers/05-jun.webp`;
 
   gsap.registerPlugin(ScrollTrigger);
 
@@ -328,13 +331,120 @@
           shotgun
         </a>
         <a
-          href="https://ra.co"
+          href="https://ra.co/promoters/186895"
           target="_blank"
           rel="noopener noreferrer"
           class="btn-secondary inline-block transform hover:-rotate-1 transition-transform"
         >
           resident advisor
         </a>
+      </div>
+    </div>
+
+    <!--
+      RA Widget - embedded events feed.
+      Disabled: ra.co serves a DataDome captcha on cross-site iframe loads
+      (cookie is SameSite=Lax). Re-enable after promoter approval / RA confirms
+      third-party embedding support.
+
+      <div
+        class="mt-20 md:mt-28 transform md:rotate-0.5 border-l-4 border-desync-crimson pl-8 md:pl-10"
+        style="margin-left: 5px;"
+      >
+        <p
+          class="text-foreground/30 text-xs tracking-widest lowercase mb-4"
+          style="margin-left: 2px;"
+        >
+          próximos · via resident advisor
+        </p>
+        <iframe
+          src="https://ra.co/promoters/186895/widget/events?theme=dark&transparentBackground=true&customTextColor=%23c8c0b4"
+          title="desync events on Resident Advisor"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          height="650"
+          width="100%"
+          style="border:none; display:block; background:transparent;"
+        ></iframe>
+      </div>
+    -->
+
+    <!-- Featured flyer - próximo evento -->
+    <div class="mt-20 md:mt-28" style="margin-left: 5px;">
+      <p
+        class="text-foreground/30 text-xs tracking-widest uppercase mb-6"
+        style="margin-left: 2px; letter-spacing: 0.25em;"
+      >
+        próximo · 05 jun
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
+        <!-- Flyer artwork -->
+        <div
+          class="md:col-span-7 transform md:-rotate-1 hover:rotate-0 transition-transform duration-500"
+        >
+          <div
+            class="relative overflow-hidden border border-desync-crimson/30"
+            style="box-shadow: 0 30px 80px -20px rgba(179, 46, 107, 0.25), 0 0 0 1px rgba(200, 192, 180, 0.05);"
+          >
+            <img
+              src={flyerHref}
+              alt="desync — 05 jun · hypnotic, deep, dub techno + experimental · centro joão pessoa"
+              loading="lazy"
+              width="1600"
+              class="w-full h-auto block"
+            />
+          </div>
+        </div>
+
+        <!-- Event metadata - echoes flyer typography -->
+        <div class="md:col-span-5 md:pt-6 md:rotate-0.5">
+          <div class="border-l-2 border-desync-crimson pl-6 mb-8">
+            <p
+              class="font-display font-bold text-foreground leading-none mb-1"
+              style="font-size: clamp(2.5rem, 6vw, 3.5rem); letter-spacing: -0.02em;"
+            >
+              05 <span class="text-desync-crimson">jun</span>
+            </p>
+            <p
+              class="text-foreground/50 text-xs uppercase font-semibold"
+              style="letter-spacing: 0.3em;"
+            >
+              entrada gratuita
+            </p>
+          </div>
+
+          <ul class="space-y-1.5 mb-8 font-display text-sm md:text-base">
+            <li>
+              <span class="font-bold text-foreground">hypnotic</span>
+              <span class="text-foreground/60 font-semibold">techno</span>
+            </li>
+            <li>
+              <span class="font-bold text-foreground">deep</span>
+              <span class="text-foreground/60 font-semibold">techno</span>
+            </li>
+            <li>
+              <span class="font-bold text-foreground">dub</span>
+              <span class="text-foreground/60 font-semibold">techno</span>
+            </li>
+            <li class="text-foreground/60 text-xs uppercase font-semibold pt-1" style="letter-spacing: 0.2em;">
+              experimental
+            </li>
+          </ul>
+
+          <div class="text-foreground/60 text-xs uppercase font-semibold leading-relaxed" style="letter-spacing: 0.18em;">
+            <p class="text-foreground/80 mb-1">centro · joão pessoa_pb</p>
+            <p>av. general osório, 63</p>
+            <p class="mt-3 normal-case tracking-normal italic font-medium">
+              @<a
+                href="https://www.instagram.com/caravelacultural"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-desync-crimson hover:text-desync-ember transition-colors"
+              >caravelacultural</a>
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>

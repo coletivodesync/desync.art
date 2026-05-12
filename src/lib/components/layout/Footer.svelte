@@ -24,7 +24,7 @@
             Instagram
           </a>
           <a
-            href="https://ra.co/promoters/desync"
+            href="https://ra.co/promoters/186895"
             target="_blank"
             rel="noopener noreferrer"
             class="text-text-secondary hover:text-desync-crimson transition-colors text-sm"
