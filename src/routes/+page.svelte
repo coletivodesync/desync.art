@@ -522,7 +522,7 @@
         (a gente finge que vai fazer uma rádio mas nada confirmado ainda)
       </p>
       <a
-        href="https://soundcloud.com"
+        href="https://soundcloud.com/coletivo-desync"
         target="_blank"
         rel="noopener noreferrer"
         class="btn-primary inline-block transform hover:-rotate-1 transition-transform"
