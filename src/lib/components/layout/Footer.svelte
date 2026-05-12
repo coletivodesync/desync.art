@@ -24,7 +24,7 @@
             Instagram
           </a>
           <a
-            href="https://ra.co/promoters/desync"
+            href="https://ra.co/promoters/186895"
             target="_blank"
             rel="noopener noreferrer"
             class="text-text-secondary hover:text-desync-crimson transition-colors text-sm"
@@ -39,6 +39,14 @@
           >
             Shotgun
           </a>
+          <a
+            href="https://github.com/coletivodesync"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-text-secondary hover:text-desync-crimson transition-colors text-sm"
+          >
+            GitHub
+          </a>
         </div>
       </div>
 
@@ -51,10 +59,20 @@
     </div>
 
     <!-- Bottom -->
-    <div class="mt-12 pt-8 border-t border-white/10 text-center">
+    <div
+      class="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row gap-2 md:gap-6 items-center justify-between text-center md:text-left"
+    >
       <p class="text-text-secondary text-sm">
         © {new Date().getFullYear()} Desync Collective. Todos os direitos reservados.
       </p>
+      <a
+        href="https://github.com/coletivodesync/desync.art"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-text-secondary hover:text-desync-crimson transition-colors text-xs uppercase tracking-widest"
+      >
+        source on github
+      </a>
     </div>
   </div>
 </footer>
