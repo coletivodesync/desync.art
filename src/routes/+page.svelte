@@ -1,535 +1,262 @@
 <script lang="ts">
-  import Hero from "$lib/components/sections/Hero.svelte";
-  import { base } from "$app/paths";
-  import { onMount } from "svelte";
-  import { gsap } from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import Descompasso from "$lib/components/art/Descompasso.svelte";
+  import { proximos, arquivo, partesData, hojeIso } from "$lib/data/events";
+  import { links } from "$lib/data/links";
+  import { descompasso } from "$lib/descompasso/state.svelte";
 
-  const flyerHref = `${base}/flyers/05-jun.webp`;
+  const hoje = hojeIso();
+  const programa = proximos(hoje);
+  const passados = arquivo(hoje);
 
-  gsap.registerPlugin(ScrollTrigger);
-
-  onMount(() => {
-    // Animate sections on scroll
-    gsap.utils
-      .toArray<Element>("section:not(:first-child)")
-      .forEach((section) => {
-        gsap.from(section, {
-          opacity: 0,
-          y: 40,
-          duration: 0.7,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 75%",
-            toggleActions: "play none none reverse",
-          },
-        });
-      });
-
-    // Animate cards/items with stagger
-    gsap.utils.toArray<Element>(".glassmorphism").forEach((card) => {
-      gsap.from(card, {
-        opacity: 0,
-        y: 20,
-        scale: 0.97,
-        duration: 0.6,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: card,
-          start: "top 80%",
-        },
-      });
-    });
-  });
+  const atraso = $derived(Math.round(descompasso.atraso));
 </script>
 
-<!-- Hero Section -->
-<Hero />
-
-<!-- About Section - Broken Grid -->
+<!-- a obra, a tela inteira, por trás da barra: o único lugar da página com
+     cor e movimento. embaixo ela se apaga no carvão e o resto é interface -->
 <section
-  id="about"
-  class="px-6 py-24 md:px-12 md:py-32 relative overflow-hidden"
+  aria-labelledby="obra-legenda"
+  class="relative flex h-svh min-h-[560px] flex-col justify-end"
 >
-  <!-- Organic branches - left -->
-  <svg
-    class="absolute left-0 top-20 w-32 h-64 opacity-30"
-    viewBox="0 0 100 200"
-  >
-    <path
-      d="M 10 0 Q 30 50, 15 100 T 25 200"
-      stroke="#b32e6b"
-      stroke-width="3"
-      fill="none"
-      opacity="0.8"
-    />
-    <path
-      d="M 10 0 Q 5 60, 20 120 T 10 200"
-      stroke="#b32e6b"
-      stroke-width="2"
-      fill="none"
-      opacity="0.6"
-    />
-  </svg>
-  <!-- Organic branches - right -->
-  <svg
-    class="absolute right-0 bottom-32 w-32 h-64 opacity-30"
-    viewBox="0 0 100 200"
-  >
-    <path
-      d="M 90 0 Q 70 50, 85 100 T 75 200"
-      stroke="#b85a1e"
-      stroke-width="3"
-      fill="none"
-      opacity="0.8"
-    />
-    <path
-      d="M 90 0 Q 95 60, 80 120 T 90 200"
-      stroke="#b85a1e"
-      stroke-width="2"
-      fill="none"
-      opacity="0.6"
-    />
-  </svg>
-
-  <div class="max-w-7xl mx-auto relative z-10">
-    <h2
-      class="font-display font-bold mb-24 gradient-text"
-      style="font-size: clamp(2.5rem, 10vw, 8rem); letter-spacing: -0.05em; transform: rotate(-1deg);"
+  <div class="absolute inset-y-0 right-0 left-0 lg:-left-[230px]">
+    <div
+      class="h-full w-full"
+      role="img"
+      aria-label="descompasso: fibras de luz magenta, violeta e azul que se dobram, se dividem e às vezes desenham a palavra desync"
     >
-      dessincronize
-    </h2>
-
-    <!-- Scattered values -->
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-16 md:gap-8">
-      <div class="md:col-span-5 md:col-start-1 transform md:-rotate-1">
-        <h3
-          class="font-display text-3xl md:text-4xl font-bold mb-2 text-desync-crimson"
-        >
-          música como ritual
-        </h3>
-        <p
-          class="text-foreground/40 text-sm md:text-base leading-relaxed"
-          style="margin-left: 4px;"
-        >
-          não é só uma festa. é aquele momento que vc fecha o olho e o som tá
-          passando pelo corpo inteiro. é isso que a gente quer criar.
-        </p>
-      </div>
-      <div
-        class="md:col-span-4 md:col-start-8 transform md:translate-y-16 md:rotate-0.5"
-      >
-        <h3
-          class="font-display text-3xl md:text-4xl font-bold mb-2 text-desync-ember"
-        >
-          raízes em joão pessoa
-        </h3>
-        <p
-          class="text-foreground/40 text-sm md:text-base leading-relaxed"
-          style="margin-left: 3px;"
-        >
-          a cena underground aqui tá crescendo e a gente tá no meio disso.
-          trazendo o som que faz sentido pra quem sente. com o cuidado aos
-          detalhes e a qualidade que tanto amamos.
-        </p>
-      </div>
-      <div
-        class="md:col-span-5 md:col-start-3 transform md:translate-y-10 md:-rotate-0.5"
-      >
-        <h3
-          class="font-display text-3xl md:text-4xl font-bold mb-2 text-desync-crimson"
-        >
-          sem fórmula
-        </h3>
-        <p
-          class="text-foreground/40 text-sm md:text-base leading-relaxed"
-          style="margin-left: 7px;"
-        >
-          techno, dub, experimental, drum n bass – a gente não fica preso em
-          gênero. o que importa é a energia, o resto a gente resolve na hora.
-        </p>
-      </div>
+      <Descompasso />
+      <div class="obra-veu pointer-events-none absolute inset-0"></div>
     </div>
   </div>
-</section>
 
-<!-- Party Series Section - Asymmetric -->
-<section id="parties" class="relative py-32 overflow-hidden">
-  <div
-    class="absolute inset-0 bg-linear-to-br from-desync-ember/5 to-transparent"
-    style="transform: skewY(-2deg);"
-  ></div>
-  <!-- Organic branches - left -->
-  <svg
-    class="absolute left-0 top-1/3 w-28 h-56 opacity-30"
-    viewBox="0 0 100 200"
-  >
-    <path
-      d="M 15 0 Q 35 60, 20 120 T 30 200"
-      stroke="#2a3a28"
-      stroke-width="3"
-      fill="none"
-      opacity="0.8"
-    />
-    <path
-      d="M 15 0 Q 10 70, 25 130 T 15 200"
-      stroke="#2a3a28"
-      stroke-width="2"
-      fill="none"
-      opacity="0.6"
-    />
-  </svg>
-  <!-- Organic branches - right -->
-  <svg
-    class="absolute right-0 top-1/2 w-28 h-56 opacity-30"
-    viewBox="0 0 100 200"
-  >
-    <path
-      d="M 85 0 Q 65 60, 80 120 T 70 200"
-      stroke="#b32e6b"
-      stroke-width="3"
-      fill="none"
-      opacity="0.8"
-    />
-    <path
-      d="M 85 0 Q 90 70, 75 130 T 85 200"
-      stroke="#b32e6b"
-      stroke-width="2"
-      fill="none"
-      opacity="0.6"
-    />
-  </svg>
-
-  <div class="relative px-6 md:px-12 max-w-7xl mx-auto z-10">
-    <!-- Deep - Left Heavy -->
-    <div class="mb-32 md:mb-48 transform md:-translate-x-12">
-      <div class="inline-block border-l-4 border-desync-ember pl-8 md:pl-12">
-        <h3
-          class="font-display font-bold mb-3 text-desync-ember"
-          style="font-size: clamp(3rem, 10vw, 6rem); letter-spacing: -0.03em; line-height: 0.9;"
-        >
-          deep
-        </h3>
-        <p
-          class="text-foreground/30 text-xs tracking-widest lowercase mb-3"
-          style="margin-left: 2px;"
-        >
-          experimental · hypnotic techno · dub techno
-        </p>
-        <p
-          class="text-foreground/40 text-sm md:text-base leading-relaxed max-w-md"
-          style="margin-left: 3px;"
-        >
-          aquele tipo de som que vc não escuta, vc sente. fecha o olho e deixa o
-          grave te levar. sem pressa, sem destino.
-        </p>
-      </div>
-    </div>
-
-    <!-- Jungle - Right Heavy -->
-    <div class="text-left md:text-right transform md:translate-x-12">
-      <div
-        class="inline-block border-l-4 md:border-l-0 md:border-r-4 border-desync-crimson pl-8 md:pl-0 md:pr-12"
-      >
-        <h3
-          class="font-display font-bold mb-3 text-desync-crimson"
-          style="font-size: clamp(3rem, 10vw, 6rem); letter-spacing: -0.03em; line-height: 0.9;"
-        >
-          jungle
-        </h3>
-        <p
-          class="text-foreground/30 text-xs tracking-widest lowercase mb-3"
-          style="margin-right: 2px;"
-        >
-          drum & bass · uk garage
-        </p>
-        <p
-          class="text-foreground/40 text-sm md:text-base leading-relaxed max-w-md md:ml-auto"
-          style=""
-        >
-          o break cai e teu corpo já sabe o que fazer. é instinto, é caos
-          organizado. não tem como ficar parado.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Events Section - Diagonal -->
-<section
-  id="events"
-  class="py-24 md:py-40 px-6 md:px-12 relative overflow-hidden"
->
-  <div
-    class="absolute top-0 right-0 w-1/3 h-full bg-desync-crimson/5"
-    style="transform: skewX(-12deg) translateX(20%);"
-  ></div>
-  <!-- Organic branches - left -->
-  <svg
-    class="absolute left-0 bottom-20 w-32 h-64 opacity-30"
-    viewBox="0 0 100 200"
-  >
-    <path
-      d="M 10 0 Q 30 50, 15 100 T 25 200"
-      stroke="#3a2a20"
-      stroke-width="3"
-      fill="none"
-      opacity="0.8"
-    />
-    <path
-      d="M 10 0 Q 5 60, 20 120 T 10 200"
-      stroke="#3a2a20"
-      stroke-width="2"
-      fill="none"
-      opacity="0.6"
-    />
-  </svg>
-  <!-- Organic branches - right -->
-  <svg
-    class="absolute right-0 top-40 w-32 h-64 opacity-30"
-    viewBox="0 0 100 200"
-  >
-    <path
-      d="M 90 0 Q 70 50, 85 100 T 75 200"
-      stroke="#b85a1e"
-      stroke-width="3"
-      fill="none"
-      opacity="0.8"
-    />
-    <path
-      d="M 90 0 Q 95 60, 80 120 T 90 200"
-      stroke="#b85a1e"
-      stroke-width="2"
-      fill="none"
-      opacity="0.6"
-    />
-  </svg>
-
-  <div class="max-w-7xl mx-auto relative z-10">
-    <div class="transform md:-rotate-1">
-      <h2
-        class="font-display font-bold mb-6 gradient-text"
-        style="font-size: clamp(3rem, 12vw, 8rem); letter-spacing: -0.04em;"
-      >
-        eventos
-      </h2>
-      <p
-        class="text-foreground/40 text-sm md:text-base leading-relaxed max-w-lg mb-10"
-        style="margin-left: 5px;"
-      >
-        a gente faz evento quando faz sentido, não por calendário. quando
-        acontece, vocês podem acompanhar pelo Shotgun e Resident Advisor.
-      </p>
-      <div class="flex flex-wrap gap-4" style="margin-left: 5px;">
-        <a
-          href="https://shotgun.live/en/venues/desync-collective"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-primary inline-block transform hover:rotate-1 transition-transform"
-        >
-          shotgun
-        </a>
-        <a
-          href="https://ra.co/promoters/186895"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-secondary inline-block transform hover:-rotate-1 transition-transform"
-        >
-          resident advisor
-        </a>
-      </div>
-    </div>
-
-    <!--
-      RA Widget - embedded events feed.
-      Disabled: ra.co serves a DataDome captcha on cross-site iframe loads
-      (cookie is SameSite=Lax). Re-enable after promoter approval / RA confirms
-      third-party embedding support.
-
-      <div
-        class="mt-20 md:mt-28 transform md:rotate-0.5 border-l-4 border-desync-crimson pl-8 md:pl-10"
-        style="margin-left: 5px;"
-      >
-        <p
-          class="text-foreground/30 text-xs tracking-widest lowercase mb-4"
-          style="margin-left: 2px;"
-        >
-          próximos · via resident advisor
-        </p>
-        <iframe
-          src="https://ra.co/promoters/186895/widget/events?theme=dark&transparentBackground=true&customTextColor=%23c8c0b4"
-          title="desync events on Resident Advisor"
-          loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"
-          height="650"
-          width="100%"
-          style="border:none; display:block; background:transparent;"
-        ></iframe>
-      </div>
-    -->
-
-    <!-- Featured flyer - próximo evento -->
-    <div class="mt-20 md:mt-28" style="margin-left: 5px;">
-      <p
-        class="text-foreground/30 text-xs tracking-widest uppercase mb-6"
-        style="margin-left: 2px; letter-spacing: 0.25em;"
-      >
-        próximo · 05 jun
-      </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
-        <!-- Flyer artwork -->
-        <div
-          class="md:col-span-7 transform md:-rotate-1 hover:rotate-0 transition-transform duration-500"
-        >
-          <div
-            class="relative overflow-hidden border border-desync-crimson/30"
-            style="box-shadow: 0 30px 80px -20px rgba(179, 46, 107, 0.25), 0 0 0 1px rgba(200, 192, 180, 0.05);"
-          >
-            <img
-              src={flyerHref}
-              alt="desync — 05 jun · hypnotic, deep, dub techno + experimental · centro joão pessoa"
-              loading="lazy"
-              width="1600"
-              class="w-full h-auto block"
-            />
-          </div>
-        </div>
-
-        <!-- Event metadata - echoes flyer typography -->
-        <div class="md:col-span-5 md:pt-6 md:rotate-0.5">
-          <div class="border-l-2 border-desync-crimson pl-6 mb-8">
-            <p
-              class="font-display font-bold text-foreground leading-none mb-1"
-              style="font-size: clamp(2.5rem, 6vw, 3.5rem); letter-spacing: -0.02em;"
-            >
-              05 <span class="text-desync-crimson">jun</span>
-            </p>
-            <p
-              class="text-foreground/50 text-xs uppercase font-semibold"
-              style="letter-spacing: 0.3em;"
-            >
-              entrada gratuita
-            </p>
-          </div>
-
-          <ul class="space-y-1.5 mb-8 font-display text-sm md:text-base">
-            <li>
-              <span class="font-bold text-foreground">hypnotic</span>
-              <span class="text-foreground/60 font-semibold">techno</span>
-            </li>
-            <li>
-              <span class="font-bold text-foreground">deep</span>
-              <span class="text-foreground/60 font-semibold">techno</span>
-            </li>
-            <li>
-              <span class="font-bold text-foreground">dub</span>
-              <span class="text-foreground/60 font-semibold">techno</span>
-            </li>
-            <li class="text-foreground/60 text-xs uppercase font-semibold pt-1" style="letter-spacing: 0.2em;">
-              experimental
-            </li>
-          </ul>
-
-          <div class="text-foreground/60 text-xs uppercase font-semibold leading-relaxed" style="letter-spacing: 0.18em;">
-            <p class="text-foreground/80 mb-1">centro · joão pessoa_pb</p>
-            <p>av. general osório, 63</p>
-            <p class="mt-3 normal-case tracking-normal italic font-medium">
-              @<a
-                href="https://www.instagram.com/caravelacultural"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-desync-crimson hover:text-desync-ember transition-colors"
-              >caravelacultural</a>
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Mixes Section - Organic Chaos -->
-<section
-  id="mixes"
-  class="py-32 md:py-48 px-6 md:px-12 relative overflow-hidden"
->
-  <div
-    class="absolute inset-0 bg-linear-to-tr from-background via-desync-smoke/5 to-background"
-  ></div>
-  <!-- Organic branches - left -->
-  <svg
-    class="absolute left-0 top-1/4 w-36 h-72 opacity-30"
-    viewBox="0 0 100 200"
-  >
-    <path
-      d="M 10 0 Q 30 50, 15 100 T 25 200"
-      stroke="#b32e6b"
-      stroke-width="3"
-      fill="none"
-      opacity="0.8"
-    />
-    <path
-      d="M 10 0 Q 5 60, 20 120 T 10 200"
-      stroke="#b32e6b"
-      stroke-width="2"
-      fill="none"
-      opacity="0.6"
-    />
-  </svg>
-  <!-- Organic branches - right -->
-  <svg
-    class="absolute right-0 bottom-1/3 w-32 h-64 opacity-30"
-    viewBox="0 0 100 200"
-  >
-    <path
-      d="M 90 0 Q 70 50, 85 100 T 75 200"
-      stroke="#2a3a28"
-      stroke-width="3"
-      fill="none"
-      opacity="0.8"
-    />
-    <path
-      d="M 90 0 Q 95 60, 80 120 T 90 200"
-      stroke="#2a3a28"
-      stroke-width="2"
-      fill="none"
-      opacity="0.6"
-    />
-  </svg>
-
-  <div class="relative max-w-7xl mx-auto z-10">
-    <h2
-      class="font-display font-bold mb-8 gradient-text text-right transform rotate-1"
-      style="font-size: clamp(3.5rem, 14vw, 8rem); letter-spacing: -0.05em; margin-right: -3px;"
+  <div class="relative px-6 pb-16 lg:px-10">
+    <p
+      id="obra-legenda"
+      class="text-texto max-w-lg text-sm leading-relaxed text-pretty"
     >
-      mixes
-    </h2>
+      <span class="text-rosa">descompasso</span> é um tecido vivo que só aparece
+      fora do tempo. a mesma imagem roda duas vezes, uma até 80 milissegundos
+      atrás da outra, e a gente mostra só a diferença. o que fica parado some, o
+      que se mexe acende. quando as duas se encontram, tudo apaga e nasce outra
+      forma. quanto mais você olha, mais coisa aparece.
+    </p>
+    <!-- a conta que está na tela, com o valor deste instante -->
+    <p
+      class="tab-mono text-texto-2 mt-3 py-1 text-xs whitespace-nowrap"
+      aria-hidden="true"
+    >
+      f(t) − f(t {atraso < 0 ? "+" : "−"}
+      {String(Math.abs(atraso)).padStart(2, "0")} ms)
+    </p>
+  </div>
+</section>
 
-    <div class="max-w-lg ml-auto text-right transform md:rotate-0.5">
-      <p
-        class="text-foreground/40 text-sm md:text-base leading-relaxed mb-10"
-        style="margin-right: 5px;"
-      >
-        sets gravados, sessões ao vivo, o que a gente tá ouvindo, o que a gente
-        tá fazendo. tudo para lá, no SoundCloud.
-      </p>
-      <p
-        class="text-foreground/20 text-xs leading-relaxed mb-8"
-        style="margin-right: 5px;"
-      >
-        (a gente finge que vai fazer uma rádio mas nada confirmado ainda)
-      </p>
+<!-- programa -->
+<section id="programa" class="px-6 pt-16 lg:px-10 lg:pt-20">
+  <h2 class="label">próximos</h2>
+
+  {#if programa.length > 0}
+    <div class="border-linha mt-4 border-t">
+      {#each programa as ev (ev)}
+        {@const data = partesData(ev.date)}
+        <article
+          class="border-linha grid grid-cols-2 gap-x-6 gap-y-3 border-b py-5 md:grid-cols-12"
+        >
+          <div class="md:col-span-3">
+            <p class="text-texto-2 text-xs">{data.semana}</p>
+            <p class="tab-mono text-texto mt-1 text-lg">{data.curta}</p>
+          </div>
+          <div class="md:col-span-5">
+            <p class="text-texto text-base font-medium">
+              {ev.nome ?? `desync, ${ev.serie}`}
+            </p>
+            <p class="text-texto-2 mt-1 text-sm">{ev.generos}</p>
+            {#if ev.lineup?.length}
+              <p class="text-texto-2 mt-1 text-sm">{ev.lineup.join(", ")}</p>
+            {/if}
+          </div>
+          <div class="md:col-span-4 md:text-right">
+            <p class="text-texto text-sm">{ev.local.nome}</p>
+            <p class="text-texto-2 mt-1 text-xs">
+              {#if ev.local.endereco}{ev.local.endereco} · {/if}{ev.local
+                .cidade}
+            </p>
+            <p class="text-texto-2 mt-2 text-xs">
+              <!-- a noite livre é rosa, é o que devolve à comunidade -->
+              <span class={ev.entrada === "livre" ? "text-rosa" : ""}>
+                entrada {ev.entrada}
+              </span>{#if ev.links?.shotgun}
+                &nbsp;·&nbsp;<a
+                  class="underline underline-offset-2"
+                  href={ev.links.shotgun}
+                  target="_blank"
+                  rel="noopener noreferrer">shotgun ↗</a
+                >{/if}{#if ev.links?.ra}
+                &nbsp;·&nbsp;<a
+                  class="underline underline-offset-2"
+                  href={ev.links.ra}
+                  target="_blank"
+                  rel="noopener noreferrer">ra ↗</a
+                >{/if}
+            </p>
+          </div>
+        </article>
+      {/each}
+    </div>
+  {:else}
+    <p class="text-texto-2 border-linha mt-4 border-t pt-5 text-sm">
+      nenhuma data anunciada. acompanhe no
       <a
-        href="https://soundcloud.com/coletivo-desync"
+        class="underline underline-offset-2"
+        href={links.shotgun}
         target="_blank"
-        rel="noopener noreferrer"
-        class="btn-primary inline-block transform hover:-rotate-1 transition-transform"
-        style="margin-right: 5px;"
+        rel="noopener noreferrer">shotgun ↗</a
       >
-        soundcloud
-      </a>
+      e no
+      <a
+        class="underline underline-offset-2"
+        href={links.ra}
+        target="_blank"
+        rel="noopener noreferrer">resident advisor ↗</a
+      >.
+    </p>
+  {/if}
+
+  {#if passados.length > 0}
+    <h2 class="label mt-14">arquivo</h2>
+    <ul class="border-linha mt-4 border-t">
+      {#each passados as ev (ev)}
+        {@const data = partesData(ev.date)}
+        <li
+          class="border-linha text-texto-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b py-3 text-xs"
+        >
+          <span class="tab-mono text-texto">{data.curta}</span>
+          <span>{ev.serie}</span>
+          <span>{ev.generos}</span>
+          <span>{ev.local.nome}, {ev.local.cidade}</span>
+          {#if ev.flyer}
+            <a
+              class="underline underline-offset-2"
+              href={ev.flyer}
+              target="_blank"
+              rel="noopener noreferrer">flyer ↗</a
+            >
+          {/if}
+        </li>
+      {/each}
+    </ul>
+  {/if}
+</section>
+
+<!-- manifesto -->
+<section id="manifesto" class="px-6 pt-16 lg:px-10 lg:pt-20">
+  <h2 class="label">manifesto</h2>
+  <div
+    class="border-linha mt-4 grid grid-cols-1 gap-10 border-t pt-8 md:grid-cols-3 md:gap-8"
+  >
+    <div>
+      <h3 class="text-texto text-sm font-medium">
+        o transe não nasceu em berlim
+      </h3>
+      <p class="text-texto-2 mt-3 text-sm leading-relaxed">
+        a repetição que hipnotiza, o transe coletivo, o corpo que atravessa a
+        noite, nada disso é invenção de berlim nem de detroit. já existia no
+        coco, no maracatu, na ciranda, nos ritmos do sertão, muito antes de
+        qualquer clube de techno. o techno, negro e de detroit, é parente. a
+        gente trabalha esse parentesco como base honesta, não como referência
+        exótica, não como enfeite.
+      </p>
+    </div>
+    <div>
+      <h3 class="text-texto text-sm font-medium">entre joão pessoa e natal</h3>
+      <p class="text-texto-2 mt-3 text-sm leading-relaxed">
+        base na paraíba e no rio grande do norte, diálogo em construção com
+        recife e com a cena nordestina mais ampla, e com artistas brasileiros
+        da diáspora que fazem o caminho inverso. residentes locais, convidados
+        do brasil, nomes de fora escolhidos pela conexão com o projeto, nunca
+        pelo hype.
+      </p>
+    </div>
+    <div>
+      <h3 class="text-texto text-sm font-medium">horizonte longo</h3>
+      <p class="text-texto-2 mt-3 text-sm leading-relaxed">
+        a gente pensa em décadas, não em temporadas. comunidade,
+        infraestrutura, repertório. construção lenta, como um set que não tem
+        pressa de chegar. a pista é onde a conversa acontece. cachê justo,
+        produção digna. a noite livre devolve à comunidade, a noite paga vai
+        sustentar a economia.
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
+    <div>
+      <h3 class="text-texto text-sm font-medium">deep</h3>
+      <p class="text-texto-2 mt-2 text-sm leading-relaxed">
+        hypnotic techno · deep techno · dub techno. som pra afundar junto,
+        grave como pressão de água funda, repetição paciente. sem pressa, sem
+        destino.
+      </p>
+    </div>
+    <div>
+      <h3 class="text-texto text-sm font-medium">jungle</h3>
+      <p class="text-texto-2 mt-2 text-sm leading-relaxed">
+        jungle · drum &amp; bass · uk garage. ainda por vir, a mesma respiração
+        com a batida quebrada, instinto antigo, caos organizado.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- visualiza_isso_aqui -->
+<section id="visualiza" class="px-6 pt-16 lg:px-10 lg:pt-20">
+  <h2 class="label">visualiza_isso_aqui</h2>
+  <div class="border-linha mt-4 border-t pt-8">
+    <p class="text-texto-2 max-w-2xl text-sm leading-relaxed">
+      engine de visuais escrita em c++ pelo próprio coletivo, em cima dos
+      nossos shaders sound-reactive. roda ao vivo em cada evento, respondendo
+      ao som em tempo real, parte da experiência, não decoração.
+    </p>
+    <p class="tab-mono text-texto-3 mt-5 text-xs">
+      c++ / opengl · shaders escritos em casa · reativo ao som em tempo real ·
+      roda ao vivo na pista
+    </p>
+    <p class="text-texto-2 mt-5 text-sm">
+      o código abre em breve no
+      <a
+        class="underline underline-offset-2"
+        href={links.github}
+        target="_blank"
+        rel="noopener noreferrer">github ↗ coletivodesync</a
+      >
+    </p>
+  </div>
+</section>
+
+<!-- mixes -->
+<section id="mixes" class="px-6 py-16 lg:px-10 lg:py-20">
+  <h2 class="label">mixes</h2>
+  <div class="border-linha mt-4 border-t pt-8">
+    <p class="text-texto-2 max-w-2xl text-sm leading-relaxed">
+      sets gravados e sessões do coletivo, tudo no
+      <a
+        class="underline underline-offset-2"
+        href={links.soundcloud}
+        target="_blank"
+        rel="noopener noreferrer">soundcloud ↗</a
+      >. mergulho longo, sem pressa.
+    </p>
+    <p class="text-texto-3 mt-2 text-xs">
+      (a gente finge que vai fazer uma rádio mas nada confirmado ainda)
+    </p>
+    <div class="border-linha mt-8 max-w-3xl border">
+      <iframe
+        title="desync no soundcloud"
+        class="block w-full"
+        height="300"
+        loading="lazy"
+        allow="autoplay"
+        src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fcoletivo-desync&color=%238f8f8f&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false"
+      ></iframe>
     </div>
   </div>
 </section>

@@ -2,7 +2,7 @@
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 
-/* Planet Kosmos Display Font */
+/* planet kosmos, exclusiva do wordmark "desync" */
 @font-face {
   font-family: "Planet Kosmos";
   src: url("/fonts/Planet Kosmos.ttf") format("truetype");
@@ -11,62 +11,54 @@
   font-display: swap;
 }
 
-/* Desync Design System - Color Palette & Theme */
+/* martian mono, datas, rótulos e listas tabulares */
+@font-face {
+  font-family: "Martian Mono";
+  src: url("/fonts/MartianMono-latin.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Martian Mono";
+  src: url("/fonts/MartianMono-latin-ext.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* interface em carvão neutro, a cor vive exclusivamente na obra. o rosa do
+   coletivo é o mesmo rosa do amanhecer lá dentro. */
 @theme {
-  /* Brand Colors — Underground / Hypnotic / Tribal */
-  --color-desync-crimson: #b32e6b;
-  --color-desync-ember: #b85a1e;
-  --color-desync-moss: #2a3a28;
-  --color-desync-smoke: #3a2a20;
+  --color-carvao: #141414;
+  --color-painel: #191919;
+  --color-linha: #2a2a2a;
 
-  /* Base Colors */
-  --color-background: #080604;
-  --color-foreground: #c8c0b4;
-  --color-text-secondary: #7a7468;
+  --color-texto: #d6d6d6;
+  --color-texto-2: #8f8f8f;
+  --color-texto-3: #5f5f5f;
 
-  /* Typography */
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: ui-monospace, "Courier New", monospace;
-  --font-planet-kosmos: "Planet Kosmos", ui-monospace, "Courier New", monospace;
-  --font-chakra: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  /* o rosa do coletivo, em pastel, o único acento da interface */
+  --color-rosa: #f2a3c4;
 
-  /* Custom Animations */
-  --animate-pulse-slow: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-fade-in: fade-in 0.5s ease-out forwards;
-  --animate-slide-up: slide-up 0.6s ease-out forwards;
+  --color-background: #141414;
+  --color-foreground: #d6d6d6;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "SF Mono", monospace;
+  --font-planet-kosmos:
+    "Planet Kosmos", "Martian Mono", ui-monospace, monospace;
 }
 
-@keyframes pulse-slow {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.7;
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes slide-up {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Base Styles */
 @layer base {
   * {
     box-sizing: border-box;
@@ -74,147 +66,131 @@
 
   html {
     scroll-behavior: auto;
+    background-color: var(--color-carvao);
   }
 
   body {
     margin: 0;
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--color-carvao);
+    color: var(--color-texto);
     font-family: var(--font-sans);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  ::selection {
+    background-color: var(--color-rosa);
+    color: var(--color-carvao);
+  }
+
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
-    font-family: var(--font-display);
-    font-weight: bold;
+  h4 {
+    font-weight: 500;
     line-height: 1.2;
     margin: 0;
   }
 
-  h1 {
-    font-size: clamp(2.5rem, 8vw, 4.5rem);
-    letter-spacing: -0.02em;
-  }
-
-  h2 {
-    font-size: clamp(2rem, 6vw, 3.5rem);
-  }
-
-  h3 {
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
-  }
-
   p {
     margin: 0;
-    font-size: clamp(1rem, 2vw, 1.125rem);
   }
 
   a {
-    color: var(--color-desync-crimson);
+    color: var(--color-texto-2);
     text-decoration: none;
-    transition: color 0.3s ease;
+    transition: color 0.15s ease;
   }
 
   a:hover {
-    color: var(--color-desync-ember);
-  }
-}
-
-/* Component Patterns */
-@layer components {
-  .section-container {
-    max-width: 90rem;
-    margin: 0 auto;
-    padding: 4rem 1rem;
+    color: var(--color-rosa);
   }
 
-  @media (min-width: 640px) {
-    .section-container {
-      padding: 4rem 1.5rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .section-container {
-      padding: 6rem 2rem;
-    }
-  }
-
-  .glassmorphism {
-    background-color: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 4px;
-  }
-
-  .gradient-text {
-    background: linear-gradient(
-      to right,
-      var(--color-desync-crimson),
-      var(--color-desync-ember)
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .font-planet-kosmos {
-    font-family: var(--font-planet-kosmos);
-    font-weight: 400;
-    font-size: 0.65em;
-  }
-
-  .btn-primary,
-  .btn-secondary {
-    position: relative;
-    padding: 0.6rem 1.8rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: lowercase;
-    cursor: pointer;
-    display: inline-block;
-    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    background: transparent;
-    color: var(--color-foreground);
-    border: 1px solid var(--color-desync-crimson);
-    border-radius: 0;
-  }
-
-  .btn-primary:hover,
-  .btn-secondary:hover {
-    background: rgba(179, 46, 107, 0.1);
-    box-shadow: 0 0 15px rgba(179, 46, 107, 0.15);
-    transform: scale(1.03);
-  }
-
-  .btn-primary:focus,
-  .btn-secondary:focus {
-    outline: 1px solid var(--color-desync-ember);
+  a:focus-visible {
+    outline: 1px solid var(--color-rosa);
     outline-offset: 3px;
   }
 }
 
-/* Utilities */
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+@layer components {
+  .font-planet-kosmos {
+    font-family: var(--font-planet-kosmos);
+    font-weight: 400;
   }
 
-  .scrollbar-none {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+  /* rótulo de seção, pequeno, cinza, sem cerimônia */
+  .label {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: lowercase;
+    color: var(--color-texto-2);
   }
 
-  .scrollbar-none::-webkit-scrollbar {
-    display: none;
+  /* véu entre a obra e o texto: some no carvão embaixo e atrás da barra. em
+     volta do nome ele se abre: é ali que as duas coisas se tocam */
+  .obra-veu {
+    mask-image: radial-gradient(
+      ellipse 190px 56px at 97px 40px,
+      rgb(0 0 0 / 0.1) 20%,
+      rgb(0 0 0 / 0.55) 60%,
+      rgb(0 0 0 / 0.9) 85%,
+      #000
+    );
+    background:
+      linear-gradient(
+        to top,
+        var(--color-carvao),
+        rgb(20 20 20 / 0.8) 14%,
+        rgb(20 20 20 / 0.7) 25%,
+        transparent 46%
+      ),
+      linear-gradient(
+        to bottom,
+        rgb(20 20 20 / 0.95),
+        rgb(20 20 20 / 0.86) 25%,
+        transparent 42%
+      );
+  }
+
+  @media (width >= 64rem) {
+    .obra-veu {
+      mask-image: radial-gradient(
+        ellipse 270px 66px at 118px 42px,
+        rgb(0 0 0 / 0.1) 20%,
+        rgb(0 0 0 / 0.55) 60%,
+        rgb(0 0 0 / 0.9) 85%,
+        #000
+      );
+      background:
+        linear-gradient(
+          to top,
+          var(--color-carvao),
+          rgb(20 20 20 / 0.66) 11%,
+          rgb(20 20 20 / 0.3) 22%,
+          transparent 36%
+        ),
+        linear-gradient(
+          to right,
+          rgb(20 20 20 / 0.95),
+          rgb(20 20 20 / 0.88) 190px,
+          transparent 440px
+        ),
+        radial-gradient(
+          ellipse 520px 290px at 590px calc(100% - 150px),
+          rgb(20 20 20 / 0.82),
+          rgb(20 20 20 / 0.7) 60%,
+          transparent
+        );
+    }
+  }
+
+  /* datas e listas tabulares */
+  .tab-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
   }
 
   .sr-only {
@@ -228,117 +204,10 @@
     white-space: nowrap;
     border-width: 0;
   }
-
-  .sr-only:focus {
-    position: static;
-    width: auto;
-    height: auto;
-    padding: 0.5rem 1rem;
-    margin: 0;
-    overflow: visible;
-    clip: auto;
-    white-space: normal;
-    background-color: var(--color-desync-crimson);
-    color: white;
-  }
-
-  /* Experimental - Subtle glitch effects */
-  .glitch-subtle {
-    position: relative;
-  }
-
-  .glitch-subtle::before {
-    content: attr(data-text);
-    position: absolute;
-    left: -2px;
-    text-shadow: -1px 0 var(--color-desync-crimson);
-    animation: glitch-anim-1 2.5s infinite;
-    clip: rect(0, 900px, 0, 0);
-    opacity: 0.7;
-  }
-
-  .glitch-subtle::after {
-    content: attr(data-text);
-    position: absolute;
-    left: 2px;
-    text-shadow: 1px 0 var(--color-desync-ember);
-    animation: glitch-anim-2 2.8s infinite;
-    clip: rect(0, 900px, 0, 0);
-    opacity: 0.7;
-  }
-
-  @keyframes glitch-anim-1 {
-    0%,
-    98%,
-    100% {
-      clip: rect(0, 0, 0, 0);
-    }
-    99% {
-      clip: rect(random(100) + px, 9999px, random(100) + px, 0);
-    }
-  }
-
-  @keyframes glitch-anim-2 {
-    0%,
-    97%,
-    100% {
-      clip: rect(0, 0, 0, 0);
-    }
-    98% {
-      clip: rect(random(100) + px, 9999px, random(100) + px, 0);
-    }
-  }
-
-  /* Organic drift animation */
-  .drift {
-    animation: drift 8s ease-in-out infinite;
-  }
-
-  @keyframes drift {
-    0%,
-    100% {
-      transform: translate(0, 0) rotate(0deg);
-    }
-    25% {
-      transform: translate(3px, -5px) rotate(0.3deg);
-    }
-    50% {
-      transform: translate(-2px, 3px) rotate(-0.2deg);
-    }
-    75% {
-      transform: translate(4px, 2px) rotate(0.4deg);
-    }
-  }
-
-  /* Pulse with irregular timing */
-  .pulse-irregular {
-    animation: pulse-irregular 4.3s ease-in-out infinite;
-  }
-
-  @keyframes pulse-irregular {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    17% {
-      opacity: 0.7;
-    }
-    34% {
-      opacity: 1;
-    }
-    51% {
-      opacity: 0.8;
-    }
-    68% {
-      opacity: 1;
-    }
-    85% {
-      opacity: 0.75;
-    }
-  }
 }
 
-/* Accessibility - Reduced Motion */
+/* movimento reduzido: a obra abre parada (Descompasso.svelte);
+   aqui morre o resto */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -346,9 +215,5 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  html {
-    scroll-behavior: auto;
   }
 }
